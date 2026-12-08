@@ -54,6 +54,25 @@ Owner checklist for the first deploy:
 
 Railway deploys `main` automatically. A redeploy has a short downtime because the service has a volume. Unsaved text stays in the browser and saves when the server is back.
 
+## Run on a home server (Docker, Dockge, Tailscale)
+
+`Dockerfile` and `compose.yaml` run Margin as one container. Only devices on your tailnet can reach it.
+
+1. Clone this repo into the stack folder, for example `/opt/stacks/margin`.
+2. Create `.env` in that folder with `OWNER_PASSWORD=<12 or more characters>`.
+3. Create the data folder for the container user: `mkdir data && sudo chown 1000:1000 data`.
+4. In Dockge, start the `margin` stack. The first start builds the image.
+5. Publish it on the tailnet with HTTPS: `sudo tailscale serve --bg 3000`.
+6. Open the `https://<host>.<tailnet>.ts.net` address that the command prints. Sign in.
+
+**HTTPS is required.** With `NODE_ENV=production` the session cookie is Secure. A browser drops it on plain `http://` (except `localhost`), so sign-in fails. `tailscale serve` supplies the certificate. The container port is bound to `127.0.0.1` so nothing else reaches it.
+
+**Tailscale is required on every device** that opens Margin. Do not use `tailscale funnel`: it makes the app public, and one password and a rate limit would be the only protection.
+
+**Update:** run `git pull` in the stack folder. Then rebuild the stack in Dockge.
+
+**Backup:** stop the stack, then copy `data/notepad.db`. The `notepad.db-wal` and `notepad.db-shm` files hold the newest writes while the app runs.
+
 ## Password
 
 - **First start:** the app stores a hash of `OWNER_PASSWORD`. A password shorter than 12 characters works but logs a warning.
@@ -146,7 +165,7 @@ The **Dr. Claw theme** switch sets the brand theme. Off is **Classic**, the orig
 
 ## Backups
 
-Export saves one document at a time. Use Railway volume backups to protect `/data/notepad.db`.
+Export saves one document at a time. On Railway, use volume backups to protect `/data/notepad.db`. On a home server, back up the `data` folder (see "Run on a home server").
 
 ## Brand
 

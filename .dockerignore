@@ -1,0 +1,12 @@
+.git
+.github
+.agents
+.claude
+node_modules
+dist
+data
+e2e
+docs
+test-results
+playwright-report
+.env
