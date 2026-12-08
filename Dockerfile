@@ -24,4 +24,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 
-CMD ["npm", "start"]
+# Start Node directly (not npm) so SIGTERM reaches the shutdown handler that closes the database.
+CMD ["node", "server/src/index.js"]
