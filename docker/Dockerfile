@@ -1,4 +1,5 @@
 # Margin container image for a self-hosted server (see README, "Run on a home server").
+# Not at the repo root on purpose: Railway builds from a root Dockerfile and ignores the RAILPACK builder setting.
 FROM node:24-slim
 
 ENV NODE_ENV=production
