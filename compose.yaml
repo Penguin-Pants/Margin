@@ -1,0 +1,17 @@
+# Margin on a home server (Dockge stack). Reach it over Tailscale only.
+# Put this repo in the stack folder (for example /opt/stacks/margin) and create .env there.
+services:
+  margin:
+    build: .
+    container_name: margin
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+    ports:
+      # Bound to localhost. "tailscale serve" adds HTTPS and publishes it on the tailnet.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Must be writable by UID 1000: sudo chown 1000:1000 ./data
+      - ./data:/data
