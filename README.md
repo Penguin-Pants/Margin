@@ -56,7 +56,7 @@ Railway deploys `main` automatically. A redeploy has a short downtime because th
 
 ## Run on a home server (Docker, Dockge, Tailscale)
 
-`Dockerfile` and `compose.yaml` run Margin as one container. Only devices on your tailnet can reach it.
+`docker/Dockerfile` and `compose.yaml` run Margin as one container. Only devices on your tailnet can reach it. Keep the Dockerfile out of the repo root: Railway always builds from a root Dockerfile, which would replace the Railpack build.
 
 1. Clone this repo into the stack folder, for example `/opt/stacks/margin`.
 2. Create `.env` in that folder with `OWNER_PASSWORD=<12 or more characters>`.
